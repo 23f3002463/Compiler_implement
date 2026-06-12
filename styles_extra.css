@@ -1,0 +1,125 @@
+/* ============================================================
+   ADDITIONAL STYLES for tree + semantic improvements
+   Append these into styles.css
+   ============================================================ */
+/* ── HTML AST TREE ── */
+.ast-scroll-wrap {
+  overflow:auto; border-radius:var(--r-md); border:1px solid var(--border);
+  background:#fafafa; padding:24px 28px; box-shadow:var(--shadow-sm);
+  max-height:600px;
+}
+.ast-root { display:inline-block; min-width:100%; }
+
+/* ── Tree node container ── */
+.tnode { display:flex; flex-direction:column; align-items:center; }
+.tnode-row { display:flex; align-items:flex-start; justify-content:center; gap:0; position:relative; }
+
+/* vertical line from box to children row */
+.tnode-vline {
+  width:2px; background:#e2e8f0; margin:0 auto;
+  height:20px; flex-shrink:0;
+}
+
+/* ── Node box ── */
+.nbox {
+  display:inline-flex; flex-direction:column; align-items:center;
+  border-radius:var(--r-md); border:2px solid;
+  padding:7px 14px; min-width:110px; max-width:160px;
+  text-align:center; cursor:default;
+  transition:transform .15s, box-shadow .15s;
+  position:relative; white-space:nowrap;
+}
+.nbox:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.nbox-type { font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
+.nbox-val  { font-size:.8rem;  font-family:var(--font-mono); margin-top:2px; font-weight:600; overflow:hidden; text-overflow:ellipsis; max-width:140px; }
+
+/* Node colours by category */
+.n-program, .n-block {
+  background:#eef2ff; border-color:#6366f1; color:#4338ca;
+}
+.n-declaration, .n-type, .n-init {
+  background:#ecfeff; border-color:#06b6d4; color:#0e7490;
+}
+.n-ifstatement, .n-whilestatement, .n-forstatement,
+.n-returnstatement, .n-break, .n-continue,
+.n-condition, .n-then, .n-else, .n-body {
+  background:#fff1f2; border-color:#f43f5e; color:#be123c;
+}
+.n-expressionstatement, .n-assignment, .n-groupexpr {
+  background:#f5f3ff; border-color:#7c3aed; color:#5b21b6;
+}
+.n-binaryop, .n-unaryop {
+  background:#f0fdf4; border-color:#10b981; color:#065f46;
+}
+.n-identifier {
+  background:#dcfce7; border-color:#16a34a; color:#14532d;
+}
+.n-literal, .n-boolliteral, .n-stringliteral, .n-charliteral {
+  background:#fef9c3; border-color:#eab308; color:#713f12;
+}
+.n-functioncall {
+  background:#fdf4ff; border-color:#a21caf; color:#701a75;
+}
+.n-default { background:#f8fafc; border-color:#94a3b8; color:#475569; }
+
+/* ── Connecting lines between siblings ── */
+.tnode-children-wrap { display:flex; flex-direction:column; align-items:center; }
+.tnode-row-inner { display:flex; align-items:flex-start; justify-content:center; position:relative; }
+
+/* horizontal bar above children */
+.h-bar {
+  position:absolute; top:0; left:50%; right:50%;
+  height:2px; background:#e2e8f0;
+}
+.child-col {
+  display:flex; flex-direction:column; align-items:center;
+  padding:0 8px; position:relative;
+}
+/* vertical line down to each child */
+.child-col::before {
+  content:''; width:2px; height:20px;
+  background:#e2e8f0; display:block; margin:0 auto;
+}
+
+/* ── Scope diagram ── */
+.scope-diagram { display:flex; flex-direction:column; gap:12px; }
+.scope-block {
+  border-radius:var(--r-md); border:1.5px solid;
+  overflow:hidden; box-shadow:var(--shadow-sm);
+}
+.scope-header {
+  padding:8px 16px; font-size:.78rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:.07em;
+  display:flex; align-items:center; gap:8px;
+  border-bottom:1px solid;
+}
+.scope-global .scope-header { background:#eef2ff; border-color:#c7d2fe; color:#4338ca; }
+.scope-local  .scope-header { background:#ecfeff; border-color:#a5f3fc; color:#0e7490; }
+.scope-global { border-color:#c7d2fe; }
+.scope-local  { border-color:#a5f3fc; margin-left:28px; }
+.scope-vars { display:flex; flex-direction:column; gap:0; background:#fff; }
+
+.svar-row {
+  display:flex; align-items:center; gap:0;
+  border-bottom:1px solid var(--border); padding:10px 16px;
+  font-size:.84rem; transition:background .1s;
+}
+.svar-row:last-child { border-bottom:none; }
+.svar-row:hover { background:#f8fafc; }
+.svar-name  { font-family:var(--font-mono); font-weight:700; color:#0f172a; min-width:100px; }
+.svar-sep   { color:#94a3b8; margin:0 8px; }
+.svar-type  { min-width:60px; }
+.svar-colon { color:#94a3b8; margin:0 8px; }
+.svar-value { font-family:var(--font-mono); color:#d97706; font-weight:600; min-width:60px; }
+.svar-check { margin-left:auto; font-size:.75rem; font-weight:700; padding:2px 8px; border-radius:4px; }
+.svar-check.ok  { background:#dcfce7; color:#166534; }
+.svar-check.warn{ background:#fef9c3; color:#854d0e; }
+
+/* ── Type checking table ── */
+.type-check-row.ok   td:last-child { color:#16a34a; font-weight:700; }
+.type-check-row.warn td:last-child { color:#d97706; font-weight:700; }
+.type-check-row.err  td:last-child { color:#dc2626; font-weight:700; }
+
+/* ── Node count chip ── */
+.ncount-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+.ncount { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:20px; font-size:.75rem; font-weight:700; border:1.5px solid; }

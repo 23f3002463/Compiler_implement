@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bgMain text-card;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, #55C1C3 35%, transparent);
+}
+
+/* Subtle motion defaults (kept minimal + premium) */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    scroll-margin-top: 16px;
+  }
+}
+
